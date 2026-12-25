@@ -1,0 +1,47 @@
+# Lives in the PUBLIC repository allguidespro-map-data as .github/workflows/mapdata.yml — GitHub's machines are free there. Once a month, or by hand (Actions -> Map data -> Run workflow).
+# `main` holds the script; the ready files stand on the branch `data`, always one commit: they are made again, so no history is kept.
+name: Map data
+on:
+  workflow_dispatch:
+    inputs:
+      countries: { description: "Codes, e.g. nz au (empty: all of the list)", required: false, default: "" }
+  push:
+    branches: [main]
+    paths: [build.py, countries.txt, .github/workflows/mapdata.yml]
+  schedule:
+    - cron: "17 14 2 * *"
+permissions: { contents: write }
+concurrency: mapdata
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install osmium==4.4.0
+      - name: What stands already
+        run: |
+          mkdir out
+          git fetch -q --depth 1 origin data && git archive FETCH_HEAD | tar -x -C out || echo "nothing yet"
+      - name: Read the countries
+        env: { ASKED: "${{ inputs.countries }}" }
+        run: |
+          failed=""
+          while read -r code path; do
+            [ -z "$code" ] && continue
+            if [ -n "$ASKED" ] && ! grep -qw "$code" <<< "$ASKED"; then continue; fi
+            curl -fsSL --retry 3 -o c.osm.pbf "https://download.geofabrik.de/$path-latest.osm.pbf" && python build.py "$code" c.osm.pbf out || failed="$failed $code"
+            rm -f c.osm.pbf
+          done < countries.txt
+          echo "FAILED=$failed" >> "$GITHUB_ENV"
+      - name: Keep the newest files
+        run: |
+          cp README.md out/README.md
+          cd out && git init -q -b data && git add -A
+          git -c user.name=map-data -c user.email=map-data@users.noreply.github.com commit -qm "Map data $(date -u +%F)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data
+          du -sh --exclude=.git .
+      - name: Say what failed
+        run: '[ -z "$FAILED" ] || { echo "Not made:$FAILED"; exit 1; }'
