@@ -21,6 +21,8 @@ KEEP = ("name", "name:en", "route", "tourism", "natural", "climbing", "sport", "
 SPORTS = ("climbing", "bouldering")
 HELP_A = {"hospital", "clinic", "police", "fire_station", "ranger_station", "sanitary_dump_station", "toilets", "shower", "drinking_water", "water_point", "charging_station", "fuel"}
 HELP_E = {"ambulance_station", "mountain_rescue", "water_rescue", "lifeguard", "lifeguard_base", "lifeboat_station", "ses_station", "phone", "defibrillator"}
+EAT = {"restaurant", "pub", "cafe", "food_court"}
+EAT_KEEP = ("name", "name:en", "amenity", "shop", "cuisine", "opening_hours", "phone", "contact:phone", "website", "contact:website")
 LINES_A_FILE = 150
 NATURE = {"waterfall", "hot_spring", "geyser", "volcano", "arch", "rock", "stone", "gorge", "canyon", "glacier", "sinkhole"}
 STARS = re.compile(r"dark[ -]?sky|star ?gaz", re.I)
@@ -109,6 +111,8 @@ def parts_of(t, kind):
     # a camp nobody has named: often a plain free place by a river. A single pitch inside a camp is another tag and does not come
     if not named and t.get("tourism") in ("camp_site", "caravan_site") and t.get("access") not in ("private", "no"):
         out.append("plain")
+    if named and (t.get("amenity") in EAT or t.get("shop") == "bakery"):
+        out.append("eat")
     return out
 
 
@@ -142,9 +146,9 @@ class Things(osmium.SimpleHandler):
         super().__init__()
         self.need, self.lines, self.out, self.paths = ways, {}, {}, {}
 
-    def add(self, parts, el):
+    def add(self, parts, el, tags=None):
         for p in parts:
-            self.out.setdefault(p, []).append(el)
+            self.out.setdefault(p, []).append({**el, "tags": {k: tags[k] for k in EAT_KEEP if k in tags}} if p == "eat" and tags else el)
 
     def node(self, n):
         if len(n.tags) == 0:
@@ -152,7 +156,7 @@ class Things(osmium.SimpleHandler):
         t = tags_of(n)
         p = parts_of(t, "node")
         if p and n.location.valid():
-            self.add(p, {"type": "node", "id": n.id, "lat": round(n.location.lat, 6), "lon": round(n.location.lon, 6), "tags": kept(t)})
+            self.add(p, {"type": "node", "id": n.id, "lat": round(n.location.lat, 6), "lon": round(n.location.lon, 6), "tags": kept(t)}, t)
 
     def way(self, w):
         t = tags_of(w)
@@ -168,7 +172,7 @@ class Things(osmium.SimpleHandler):
             # every node, not only the ends: a track may meet the next piece in its middle
             self.paths[w.id] = (way_name, [n.ref for n in w.nodes], pts, t)
         if p:
-            self.add(p, {"type": "way", "id": w.id, "center": middle(pts), "tags": kept(t)})
+            self.add(p, {"type": "way", "id": w.id, "center": middle(pts), "tags": kept(t)}, t)
 
 
 def middle(pts):
@@ -223,7 +227,7 @@ def main(code, src, dst):
             json.dump({"elements": elements}, f, ensure_ascii=False, separators=(",", ":"))
 
     index = {"country": code.upper(), "at": datetime.date.today().isoformat(), "source": "OpenStreetMap contributors, ODbL 1.0, through Geofabrik", "parts": {}}
-    for part in ("walks", "rides", "camps", "nature", "help", "sleep", "sights", "plain"):
+    for part in ("walks", "rides", "camps", "nature", "help", "sleep", "sights", "plain", "eat"):
         els = sorted(th.out.get(part, []), key=lambda e: (e["type"], e["id"]))
         write(f"{part}.json", els)
         index["parts"][part] = {"n": len(els)}
