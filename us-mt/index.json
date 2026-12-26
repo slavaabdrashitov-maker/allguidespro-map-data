@@ -1,0 +1,36 @@
+{
+ "country": "US-MT",
+ "at": "2026-12-26",
+ "source": "OpenStreetMap contributors, ODbL 1.0, through Geofabrik",
+ "parts": {
+  "walks": {
+   "n": 1829,
+   "lines": 13
+  },
+  "rides": {
+   "n": 10,
+   "lines": 1
+  },
+  "camps": {
+   "n": 699
+  },
+  "nature": {
+   "n": 3583
+  },
+  "help": {
+   "n": 2902
+  },
+  "sleep": {
+   "n": 793
+  },
+  "sights": {
+   "n": 659
+  },
+  "plain": {
+   "n": 170
+  },
+  "eat": {
+   "n": 1568
+  }
+ }
+}

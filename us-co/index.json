@@ -1,0 +1,36 @@
+{
+ "country": "US-CO",
+ "at": "2026-12-26",
+ "source": "OpenStreetMap contributors, ODbL 1.0, through Geofabrik",
+ "parts": {
+  "walks": {
+   "n": 6692,
+   "lines": 45
+  },
+  "rides": {
+   "n": 165,
+   "lines": 2
+  },
+  "camps": {
+   "n": 1341
+  },
+  "nature": {
+   "n": 4207
+  },
+  "help": {
+   "n": 9457
+  },
+  "sleep": {
+   "n": 1585
+  },
+  "sights": {
+   "n": 854
+  },
+  "plain": {
+   "n": 1648
+  },
+  "eat": {
+   "n": 7851
+  }
+ }
+}

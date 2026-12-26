@@ -1,0 +1,36 @@
+{
+ "country": "NP",
+ "at": "2026-12-26",
+ "source": "OpenStreetMap contributors, ODbL 1.0, through Geofabrik",
+ "parts": {
+  "walks": {
+   "n": 940,
+   "lines": 7
+  },
+  "rides": {
+   "n": 0,
+   "lines": 0
+  },
+  "camps": {
+   "n": 275
+  },
+  "nature": {
+   "n": 1152
+  },
+  "help": {
+   "n": 9822
+  },
+  "sleep": {
+   "n": 5094
+  },
+  "sights": {
+   "n": 619
+  },
+  "plain": {
+   "n": 434
+  },
+  "eat": {
+   "n": 8122
+  }
+ }
+}

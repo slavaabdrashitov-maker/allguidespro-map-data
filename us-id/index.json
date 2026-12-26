@@ -1,0 +1,36 @@
+{
+ "country": "US-ID",
+ "at": "2026-12-26",
+ "source": "OpenStreetMap contributors, ODbL 1.0, through Geofabrik",
+ "parts": {
+  "walks": {
+   "n": 4369,
+   "lines": 30
+  },
+  "rides": {
+   "n": 86,
+   "lines": 1
+  },
+  "camps": {
+   "n": 1119
+  },
+  "nature": {
+   "n": 3160
+  },
+  "help": {
+   "n": 3188
+  },
+  "sleep": {
+   "n": 457
+  },
+  "sights": {
+   "n": 378
+  },
+  "plain": {
+   "n": 307
+  },
+  "eat": {
+   "n": 1841
+  }
+ }
+}

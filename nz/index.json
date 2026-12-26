@@ -1,0 +1,36 @@
+{
+ "country": "NZ",
+ "at": "2026-12-26",
+ "source": "OpenStreetMap contributors, ODbL 1.0, through Geofabrik",
+ "parts": {
+  "walks": {
+   "n": 3970,
+   "lines": 27
+  },
+  "rides": {
+   "n": 110,
+   "lines": 1
+  },
+  "camps": {
+   "n": 2936
+  },
+  "nature": {
+   "n": 9232
+  },
+  "help": {
+   "n": 12498
+  },
+  "sleep": {
+   "n": 2909
+  },
+  "sights": {
+   "n": 3900
+  },
+  "plain": {
+   "n": 257
+  },
+  "eat": {
+   "n": 10002
+  }
+ }
+}

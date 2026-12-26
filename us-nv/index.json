@@ -1,0 +1,36 @@
+{
+ "country": "US-NV",
+ "at": "2026-12-26",
+ "source": "OpenStreetMap contributors, ODbL 1.0, through Geofabrik",
+ "parts": {
+  "walks": {
+   "n": 1013,
+   "lines": 7
+  },
+  "rides": {
+   "n": 9,
+   "lines": 1
+  },
+  "camps": {
+   "n": 344
+  },
+  "nature": {
+   "n": 2246
+  },
+  "help": {
+   "n": 3519
+  },
+  "sleep": {
+   "n": 715
+  },
+  "sights": {
+   "n": 574
+  },
+  "plain": {
+   "n": 100
+  },
+  "eat": {
+   "n": 2825
+  }
+ }
+}

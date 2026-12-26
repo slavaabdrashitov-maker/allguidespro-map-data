@@ -1,0 +1,36 @@
+{
+ "country": "KG",
+ "at": "2026-12-26",
+ "source": "OpenStreetMap contributors, ODbL 1.0, through Geofabrik",
+ "parts": {
+  "walks": {
+   "n": 157,
+   "lines": 2
+  },
+  "rides": {
+   "n": 0,
+   "lines": 0
+  },
+  "camps": {
+   "n": 260
+  },
+  "nature": {
+   "n": 1402
+  },
+  "help": {
+   "n": 2832
+  },
+  "sleep": {
+   "n": 1159
+  },
+  "sights": {
+   "n": 1342
+  },
+  "plain": {
+   "n": 540
+  },
+  "eat": {
+   "n": 2040
+  }
+ }
+}

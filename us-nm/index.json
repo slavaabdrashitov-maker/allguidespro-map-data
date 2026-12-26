@@ -1,0 +1,36 @@
+{
+ "country": "US-NM",
+ "at": "2026-12-26",
+ "source": "OpenStreetMap contributors, ODbL 1.0, through Geofabrik",
+ "parts": {
+  "walks": {
+   "n": 3112,
+   "lines": 21
+  },
+  "rides": {
+   "n": 204,
+   "lines": 2
+  },
+  "camps": {
+   "n": 736
+  },
+  "nature": {
+   "n": 2852
+  },
+  "help": {
+   "n": 3929
+  },
+  "sleep": {
+   "n": 773
+  },
+  "sights": {
+   "n": 738
+  },
+  "plain": {
+   "n": 163
+  },
+  "eat": {
+   "n": 2151
+  }
+ }
+}

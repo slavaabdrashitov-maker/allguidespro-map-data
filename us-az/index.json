@@ -1,0 +1,36 @@
+{
+ "country": "US-AZ",
+ "at": "2026-12-26",
+ "source": "OpenStreetMap contributors, ODbL 1.0, through Geofabrik",
+ "parts": {
+  "walks": {
+   "n": 3609,
+   "lines": 25
+  },
+  "rides": {
+   "n": 30,
+   "lines": 1
+  },
+  "camps": {
+   "n": 1013
+  },
+  "nature": {
+   "n": 3803
+  },
+  "help": {
+   "n": 8597
+  },
+  "sleep": {
+   "n": 1390
+  },
+  "sights": {
+   "n": 970
+  },
+  "plain": {
+   "n": 432
+  },
+  "eat": {
+   "n": 6195
+  }
+ }
+}

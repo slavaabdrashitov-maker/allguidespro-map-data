@@ -1,0 +1,36 @@
+{
+ "country": "AU",
+ "at": "2026-12-26",
+ "source": "OpenStreetMap contributors, ODbL 1.0, through Geofabrik",
+ "parts": {
+  "walks": {
+   "n": 9925,
+   "lines": 67
+  },
+  "rides": {
+   "n": 748,
+   "lines": 5
+  },
+  "camps": {
+   "n": 9130
+  },
+  "nature": {
+   "n": 23647
+  },
+  "help": {
+   "n": 61784
+  },
+  "sleep": {
+   "n": 7102
+  },
+  "sights": {
+   "n": 9274
+  },
+  "plain": {
+   "n": 1158
+  },
+  "eat": {
+   "n": 39687
+  }
+ }
+}

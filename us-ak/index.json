@@ -1,0 +1,36 @@
+{
+ "country": "US-AK",
+ "at": "2026-12-26",
+ "source": "OpenStreetMap contributors, ODbL 1.0, through Geofabrik",
+ "parts": {
+  "walks": {
+   "n": 920,
+   "lines": 7
+  },
+  "rides": {
+   "n": 2,
+   "lines": 1
+  },
+  "camps": {
+   "n": 573
+  },
+  "nature": {
+   "n": 3252
+  },
+  "help": {
+   "n": 1754
+  },
+  "sleep": {
+   "n": 548
+  },
+  "sights": {
+   "n": 1318
+  },
+  "plain": {
+   "n": 72
+  },
+  "eat": {
+   "n": 1058
+  }
+ }
+}

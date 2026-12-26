@@ -1,0 +1,36 @@
+{
+ "country": "CA-AB",
+ "at": "2026-12-26",
+ "source": "OpenStreetMap contributors, ODbL 1.0, through Geofabrik",
+ "parts": {
+  "walks": {
+   "n": 2867,
+   "lines": 20
+  },
+  "rides": {
+   "n": 285,
+   "lines": 2
+  },
+  "camps": {
+   "n": 1133
+  },
+  "nature": {
+   "n": 2496
+  },
+  "help": {
+   "n": 5335
+  },
+  "sleep": {
+   "n": 998
+  },
+  "sights": {
+   "n": 1040
+  },
+  "plain": {
+   "n": 450
+  },
+  "eat": {
+   "n": 5510
+  }
+ }
+}

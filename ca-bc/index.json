@@ -1,0 +1,36 @@
+{
+ "country": "CA-BC",
+ "at": "2026-12-26",
+ "source": "OpenStreetMap contributors, ODbL 1.0, through Geofabrik",
+ "parts": {
+  "walks": {
+   "n": 9431,
+   "lines": 63
+  },
+  "rides": {
+   "n": 82,
+   "lines": 1
+  },
+  "camps": {
+   "n": 2350
+  },
+  "nature": {
+   "n": 11593
+  },
+  "help": {
+   "n": 11594
+  },
+  "sleep": {
+   "n": 1826
+  },
+  "sights": {
+   "n": 4277
+  },
+  "plain": {
+   "n": 1180
+  },
+  "eat": {
+   "n": 9586
+  }
+ }
+}
