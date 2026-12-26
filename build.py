@@ -2,24 +2,28 @@
 """A COUNTRY OF OPENSTREETMAP AS SMALL FILES (25 Dec 2026).
 
 The public Overpass servers are full most of the day, so Admin -> Whole countries first looks for a file made ahead. This script makes it:
-it reads a country's file of Geofabrik (made to be downloaded whole; the data is OpenStreetMap's, ODbL) and writes, for each of the six parts
+it reads a country's file of Geofabrik (made to be downloaded whole; the data is OpenStreetMap's, ODbL) and writes, for each of the parts
 of src/lib/countryLoad.js, the same elements Overpass would answer with ("out center tags"), and for routes their lines ("out geom").
 
     python build.py nz new-zealand-latest.osm.pbf out/
 
 It decides nothing about what a thing IS: that stays in one place, countryLoad.js. It only takes out what that file asks for.
 """
-import json, os, sys, datetime
+import json, os, re, sys, datetime
 import osmium
 
 KEEP = ("name", "name:en", "route", "tourism", "natural", "climbing", "sport", "leisure", "amenity", "emergency", "shop", "sac_scale", "ele", "wikimedia_commons", "wikidata",
         "phone", "contact:phone", "opening_hours", "website", "contact:website", "access", "brand", "operator", "information", "defibrillator:location", "description",
         # what a place to sleep has (factsOfTags in src/lib/sleepFacts.js)
-        "drinking_water", "toilets", "shower", "showers", "power_supply", "electricity", "fee", "tents", "caravans", "dog", "dogs", "self_contained", "sanitary_dump_station")
+        "drinking_water", "toilets", "shower", "showers", "power_supply", "electricity", "fee", "tents", "caravans", "dog", "dogs", "self_contained", "sanitary_dump_station",
+        # what a sight is (sightKind in src/lib/countryLoad.js)
+        "waterway", "water", "geological", "boundary", "protect_class", "man_made", "height", "garden:type", "attraction", "temperature", "backcountry")
 SPORTS = ("climbing", "bouldering")
 HELP_A = {"hospital", "clinic", "police", "fire_station", "ranger_station", "sanitary_dump_station", "toilets", "shower", "drinking_water", "water_point", "charging_station", "fuel"}
 HELP_E = {"ambulance_station", "mountain_rescue", "water_rescue", "lifeguard", "lifeguard_base", "lifeboat_station", "ses_station", "phone", "defibrillator"}
 LINES_A_FILE = 150
+NATURE = {"waterfall", "hot_spring", "geyser", "volcano", "arch", "rock", "stone", "gorge", "canyon", "glacier", "sinkhole"}
+STARS = re.compile(r"dark[ -]?sky|star ?gaz", re.I)
 PATH_KM = 0.5            # a named path shorter than this is a shortcut in a park
 
 
@@ -69,8 +73,22 @@ def join_paths(paths, taken):
                 yield name, sorted(g, key=lambda x: x[0])
 
 
+def is_sight(t):
+    """A thing one goes to look at, or to bathe in (sightKind in countryLoad.js). Lakes, gardens and reserves only when the world has written about them: every pond has a name."""
+    known = "wikidata" in t or "tourism" in t
+    n, g = t.get("natural"), t.get("garden:type", "")
+    return (t.get("waterway") == "waterfall" or n in NATURE or "geological" in t
+            or (n == "water" and t.get("water", "lake") in ("lake", "lagoon") and known)
+            or t.get("leisure") in ("swimming_area", "bathing_place")
+            or (t.get("leisure") in ("garden", "park") and (known or g) and (g in ("botanical", "arboretum") or t["leisure"] == "garden"))
+            or t.get("boundary") == "national_park" or (t.get("boundary") == "protected_area" and t.get("protect_class") == "2")
+            or (t.get("leisure") == "nature_reserve" and known)
+            or t.get("man_made") == "observatory" or t.get("amenity") == "planetarium" or bool(STARS.search(t.get("name", "")) and ("tourism" in t or "boundary" in t or "leisure" in t))
+            or (t.get("tourism") == "attraction" and "attraction" not in t))
+
+
 def parts_of(t, kind):
-    """Which of the six parts these tags belong to (the same questions as COUNTRY_PARTS)."""
+    """Which of the parts these tags belong to (the same questions as COUNTRY_PARTS)."""
     out = []
     named = "name" in t
     if named and kind == "relation" and t.get("route") in ("hiking", "foot", "walking"):
@@ -86,6 +104,11 @@ def parts_of(t, kind):
         out.append("help")
     if named and t.get("tourism") in ("hostel", "hotel", "motel", "guest_house"):
         out.append("sleep")
+    if named and is_sight(t):
+        out.append("sights")
+    # a camp nobody has named: often a plain free place by a river. A single pitch inside a camp is another tag and does not come
+    if not named and t.get("tourism") in ("camp_site", "caravan_site") and t.get("access") not in ("private", "no"):
+        out.append("plain")
     return out
 
 
@@ -200,7 +223,7 @@ def main(code, src, dst):
             json.dump({"elements": elements}, f, ensure_ascii=False, separators=(",", ":"))
 
     index = {"country": code.upper(), "at": datetime.date.today().isoformat(), "source": "OpenStreetMap contributors, ODbL 1.0, through Geofabrik", "parts": {}}
-    for part in ("walks", "rides", "camps", "nature", "help", "sleep"):
+    for part in ("walks", "rides", "camps", "nature", "help", "sleep", "sights", "plain"):
         els = sorted(th.out.get(part, []), key=lambda e: (e["type"], e["id"]))
         write(f"{part}.json", els)
         index["parts"][part] = {"n": len(els)}
