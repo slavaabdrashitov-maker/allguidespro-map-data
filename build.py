@@ -17,7 +17,9 @@ KEEP = ("name", "name:en", "route", "tourism", "natural", "climbing", "sport", "
         # what a place to sleep has (factsOfTags in src/lib/sleepFacts.js)
         "drinking_water", "toilets", "shower", "showers", "power_supply", "electricity", "fee", "tents", "caravans", "dog", "dogs", "self_contained", "sanitary_dump_station",
         # what a sight is (sightKind in src/lib/countryLoad.js)
-        "waterway", "water", "geological", "boundary", "protect_class", "man_made", "height", "garden:type", "attraction", "temperature", "backcountry")
+        "waterway", "water", "geological", "boundary", "protect_class", "man_made", "height", "garden:type", "attraction", "temperature", "backcountry",
+        # what one visits (visitKind in src/lib/countryLoad.js)
+        "craft", "highway")
 SPORTS = ("climbing", "bouldering")
 HELP_A = {"hospital", "clinic", "police", "fire_station", "ranger_station", "sanitary_dump_station", "toilets", "shower", "drinking_water", "water_point", "charging_station", "fuel"}
 HELP_E = {"ambulance_station", "mountain_rescue", "water_rescue", "lifeguard", "lifeguard_base", "lifeboat_station", "ses_station", "phone", "defibrillator"}
@@ -113,6 +115,12 @@ def parts_of(t, kind):
         out.append("plain")
     if named and (t.get("amenity") in EAT or t.get("shop") == "bakery"):
         out.append("eat")
+    # (0299) visitKind and handyKind in countryLoad.js: to visit, and handy on the way
+    if named and (t.get("tourism") in ("museum", "zoo", "aquarium") or (t.get("tourism") == "gallery" and "wikidata" in t) or t.get("craft") == "winery" or t.get("shop") == "winery"
+                  or t.get("leisure") in ("bird_hide", "wildlife_hide") or t.get("highway") == "trailhead"):
+        out.append("visit")
+    if t.get("amenity") == "pharmacy" or (t.get("tourism") == "picnic_site" and t.get("access") not in ("private", "no")):
+        out.append("handy")
     return out
 
 
@@ -227,7 +235,7 @@ def main(code, src, dst):
             json.dump({"elements": elements}, f, ensure_ascii=False, separators=(",", ":"))
 
     index = {"country": code.upper(), "at": datetime.date.today().isoformat(), "source": "OpenStreetMap contributors, ODbL 1.0, through Geofabrik", "parts": {}}
-    for part in ("walks", "rides", "camps", "nature", "help", "sleep", "sights", "plain", "eat"):
+    for part in ("walks", "rides", "camps", "nature", "help", "sleep", "sights", "plain", "eat", "visit", "handy"):
         els = sorted(th.out.get(part, []), key=lambda e: (e["type"], e["id"]))
         write(f"{part}.json", els)
         index["parts"][part] = {"n": len(els)}
