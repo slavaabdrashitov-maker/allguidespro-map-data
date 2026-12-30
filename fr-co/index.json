@@ -1,0 +1,42 @@
+{
+ "country": "FR-CO",
+ "at": "2026-12-30",
+ "source": "OpenStreetMap contributors, ODbL 1.0, through Geofabrik",
+ "parts": {
+  "walks": {
+   "n": 486,
+   "lines": 4
+  },
+  "rides": {
+   "n": 29,
+   "lines": 1
+  },
+  "camps": {
+   "n": 294
+  },
+  "nature": {
+   "n": 1557
+  },
+  "help": {
+   "n": 1623
+  },
+  "sleep": {
+   "n": 600
+  },
+  "sights": {
+   "n": 236
+  },
+  "plain": {
+   "n": 11
+  },
+  "eat": {
+   "n": 1878
+  },
+  "visit": {
+   "n": 103
+  },
+  "handy": {
+   "n": 392
+  }
+ }
+}

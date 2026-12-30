@@ -1,0 +1,42 @@
+{
+ "country": "US-WY",
+ "at": "2026-12-30",
+ "source": "OpenStreetMap contributors, ODbL 1.0, through Geofabrik",
+ "parts": {
+  "walks": {
+   "n": 1892,
+   "lines": 13
+  },
+  "rides": {
+   "n": 16,
+   "lines": 1
+  },
+  "camps": {
+   "n": 623
+  },
+  "nature": {
+   "n": 2199
+  },
+  "help": {
+   "n": 1634
+  },
+  "sleep": {
+   "n": 585
+  },
+  "sights": {
+   "n": 1233
+  },
+  "plain": {
+   "n": 171
+  },
+  "eat": {
+   "n": 640
+  },
+  "visit": {
+   "n": 225
+  },
+  "handy": {
+   "n": 366
+  }
+ }
+}

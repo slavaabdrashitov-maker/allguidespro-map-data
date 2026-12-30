@@ -1,0 +1,42 @@
+{
+ "country": "IT-NE",
+ "at": "2026-12-30",
+ "source": "OpenStreetMap contributors, ODbL 1.0, through Geofabrik",
+ "parts": {
+  "walks": {
+   "n": 10052,
+   "lines": 68
+  },
+  "rides": {
+   "n": 581,
+   "lines": 4
+  },
+  "camps": {
+   "n": 2144
+  },
+  "nature": {
+   "n": 15325
+  },
+  "help": {
+   "n": 37246
+  },
+  "sleep": {
+   "n": 12492
+  },
+  "sights": {
+   "n": 4041
+  },
+  "plain": {
+   "n": 98
+  },
+  "eat": {
+   "n": 31770
+  },
+  "visit": {
+   "n": 2146
+  },
+  "handy": {
+   "n": 11322
+  }
+ }
+}

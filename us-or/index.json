@@ -1,0 +1,42 @@
+{
+ "country": "US-OR",
+ "at": "2026-12-30",
+ "source": "OpenStreetMap contributors, ODbL 1.0, through Geofabrik",
+ "parts": {
+  "walks": {
+   "n": 3223,
+   "lines": 22
+  },
+  "rides": {
+   "n": 20,
+   "lines": 1
+  },
+  "camps": {
+   "n": 1611
+  },
+  "nature": {
+   "n": 4290
+  },
+  "help": {
+   "n": 7582
+  },
+  "sleep": {
+   "n": 1241
+  },
+  "sights": {
+   "n": 1319
+  },
+  "plain": {
+   "n": 567
+  },
+  "eat": {
+   "n": 8318
+  },
+  "visit": {
+   "n": 869
+  },
+  "handy": {
+   "n": 1738
+  }
+ }
+}

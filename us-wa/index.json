@@ -1,0 +1,42 @@
+{
+ "country": "US-WA",
+ "at": "2026-12-30",
+ "source": "OpenStreetMap contributors, ODbL 1.0, through Geofabrik",
+ "parts": {
+  "walks": {
+   "n": 5413,
+   "lines": 37
+  },
+  "rides": {
+   "n": 65,
+   "lines": 1
+  },
+  "camps": {
+   "n": 2089
+  },
+  "nature": {
+   "n": 4437
+  },
+  "help": {
+   "n": 14771
+  },
+  "sleep": {
+   "n": 1514
+  },
+  "sights": {
+   "n": 3365
+  },
+  "plain": {
+   "n": 330
+  },
+  "eat": {
+   "n": 13308
+  },
+  "visit": {
+   "n": 1197
+  },
+  "handy": {
+   "n": 4134
+  }
+ }
+}

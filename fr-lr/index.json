@@ -1,0 +1,42 @@
+{
+ "country": "FR-LR",
+ "at": "2026-12-30",
+ "source": "OpenStreetMap contributors, ODbL 1.0, through Geofabrik",
+ "parts": {
+  "walks": {
+   "n": 1959,
+   "lines": 14
+  },
+  "rides": {
+   "n": 269,
+   "lines": 2
+  },
+  "camps": {
+   "n": 1221
+  },
+  "nature": {
+   "n": 4715
+  },
+  "help": {
+   "n": 11684
+  },
+  "sleep": {
+   "n": 1929
+  },
+  "sights": {
+   "n": 1107
+  },
+  "plain": {
+   "n": 41
+  },
+  "eat": {
+   "n": 8991
+  },
+  "visit": {
+   "n": 815
+  },
+  "handy": {
+   "n": 3867
+  }
+ }
+}

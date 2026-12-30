@@ -1,0 +1,42 @@
+{
+ "country": "CH",
+ "at": "2026-12-30",
+ "source": "OpenStreetMap contributors, ODbL 1.0, through Geofabrik",
+ "parts": {
+  "walks": {
+   "n": 14643,
+   "lines": 98
+  },
+  "rides": {
+   "n": 530,
+   "lines": 4
+  },
+  "camps": {
+   "n": 1589
+  },
+  "nature": {
+   "n": 12031
+  },
+  "help": {
+   "n": 54124
+  },
+  "sleep": {
+   "n": 5398
+  },
+  "sights": {
+   "n": 3584
+  },
+  "plain": {
+   "n": 114
+  },
+  "eat": {
+   "n": 27347
+  },
+  "visit": {
+   "n": 1760
+  },
+  "handy": {
+   "n": 15290
+  }
+ }
+}

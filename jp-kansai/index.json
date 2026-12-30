@@ -1,0 +1,42 @@
+{
+ "country": "JP-KANSAI",
+ "at": "2026-12-30",
+ "source": "OpenStreetMap contributors, ODbL 1.0, through Geofabrik",
+ "parts": {
+  "walks": {
+   "n": 490,
+   "lines": 4
+  },
+  "rides": {
+   "n": 0,
+   "lines": 0
+  },
+  "camps": {
+   "n": 191
+  },
+  "nature": {
+   "n": 2188
+  },
+  "help": {
+   "n": 19741
+  },
+  "sleep": {
+   "n": 3188
+  },
+  "sights": {
+   "n": 1395
+  },
+  "plain": {
+   "n": 38
+  },
+  "eat": {
+   "n": 44412
+  },
+  "visit": {
+   "n": 1108
+  },
+  "handy": {
+   "n": 17300
+  }
+ }
+}

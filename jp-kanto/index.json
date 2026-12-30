@@ -1,0 +1,42 @@
+{
+ "country": "JP-KANTO",
+ "at": "2026-12-30",
+ "source": "OpenStreetMap contributors, ODbL 1.0, through Geofabrik",
+ "parts": {
+  "walks": {
+   "n": 700,
+   "lines": 5
+  },
+  "rides": {
+   "n": 0,
+   "lines": 0
+  },
+  "camps": {
+   "n": 316
+  },
+  "nature": {
+   "n": 2210
+  },
+  "help": {
+   "n": 34307
+  },
+  "sleep": {
+   "n": 3654
+  },
+  "sights": {
+   "n": 1451
+  },
+  "plain": {
+   "n": 32
+  },
+  "eat": {
+   "n": 60989
+  },
+  "visit": {
+   "n": 1552
+  },
+  "handy": {
+   "n": 16054
+  }
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "country": "JP-CHUBU",
+ "at": "2026-12-30",
+ "source": "OpenStreetMap contributors, ODbL 1.0, through Geofabrik",
+ "parts": {
+  "walks": {
+   "n": 727,
+   "lines": 5
+  },
+  "rides": {
+   "n": 9,
+   "lines": 1
+  },
+  "camps": {
+   "n": 698
+  },
+  "nature": {
+   "n": 4077
+  },
+  "help": {
+   "n": 18410
+  },
+  "sleep": {
+   "n": 3757
+  },
+  "sights": {
+   "n": 2174
+  },
+  "plain": {
+   "n": 105
+  },
+  "eat": {
+   "n": 23811
+  },
+  "visit": {
+   "n": 1844
+  },
+  "handy": {
+   "n": 7927
+  }
+ }
+}

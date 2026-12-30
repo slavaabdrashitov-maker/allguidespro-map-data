@@ -1,0 +1,42 @@
+{
+ "country": "JP-HOKKAIDO",
+ "at": "2026-12-30",
+ "source": "OpenStreetMap contributors, ODbL 1.0, through Geofabrik",
+ "parts": {
+  "walks": {
+   "n": 364,
+   "lines": 3
+  },
+  "rides": {
+   "n": 0,
+   "lines": 0
+  },
+  "camps": {
+   "n": 349
+  },
+  "nature": {
+   "n": 1364
+  },
+  "help": {
+   "n": 4823
+  },
+  "sleep": {
+   "n": 1459
+  },
+  "sights": {
+   "n": 650
+  },
+  "plain": {
+   "n": 47
+  },
+  "eat": {
+   "n": 5066
+  },
+  "visit": {
+   "n": 434
+  },
+  "handy": {
+   "n": 1335
+  }
+ }
+}

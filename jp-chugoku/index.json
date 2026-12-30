@@ -1,0 +1,42 @@
+{
+ "country": "JP-CHUGOKU",
+ "at": "2026-12-30",
+ "source": "OpenStreetMap contributors, ODbL 1.0, through Geofabrik",
+ "parts": {
+  "walks": {
+   "n": 107,
+   "lines": 1
+  },
+  "rides": {
+   "n": 0,
+   "lines": 0
+  },
+  "camps": {
+   "n": 134
+  },
+  "nature": {
+   "n": 1799
+  },
+  "help": {
+   "n": 6521
+  },
+  "sleep": {
+   "n": 1056
+  },
+  "sights": {
+   "n": 617
+  },
+  "plain": {
+   "n": 37
+  },
+  "eat": {
+   "n": 8120
+  },
+  "visit": {
+   "n": 638
+  },
+  "handy": {
+   "n": 2876
+  }
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "country": "JP-TOHOKU",
+ "at": "2026-12-30",
+ "source": "OpenStreetMap contributors, ODbL 1.0, through Geofabrik",
+ "parts": {
+  "walks": {
+   "n": 448,
+   "lines": 3
+  },
+  "rides": {
+   "n": 0,
+   "lines": 0
+  },
+  "camps": {
+   "n": 371
+  },
+  "nature": {
+   "n": 3606
+  },
+  "help": {
+   "n": 10714
+  },
+  "sleep": {
+   "n": 2322
+  },
+  "sights": {
+   "n": 995
+  },
+  "plain": {
+   "n": 58
+  },
+  "eat": {
+   "n": 17770
+  },
+  "visit": {
+   "n": 685
+  },
+  "handy": {
+   "n": 4856
+  }
+ }
+}

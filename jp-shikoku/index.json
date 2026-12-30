@@ -1,0 +1,42 @@
+{
+ "country": "JP-SHIKOKU",
+ "at": "2026-12-30",
+ "source": "OpenStreetMap contributors, ODbL 1.0, through Geofabrik",
+ "parts": {
+  "walks": {
+   "n": 181,
+   "lines": 2
+  },
+  "rides": {
+   "n": 0,
+   "lines": 0
+  },
+  "camps": {
+   "n": 159
+  },
+  "nature": {
+   "n": 957
+  },
+  "help": {
+   "n": 4233
+  },
+  "sleep": {
+   "n": 949
+  },
+  "sights": {
+   "n": 303
+  },
+  "plain": {
+   "n": 45
+  },
+  "eat": {
+   "n": 3304
+  },
+  "visit": {
+   "n": 301
+  },
+  "handy": {
+   "n": 1212
+  }
+ }
+}

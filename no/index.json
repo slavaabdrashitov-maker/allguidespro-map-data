@@ -1,0 +1,42 @@
+{
+ "country": "NO",
+ "at": "2026-12-30",
+ "source": "OpenStreetMap contributors, ODbL 1.0, through Geofabrik",
+ "parts": {
+  "walks": {
+   "n": 3825,
+   "lines": 26
+  },
+  "rides": {
+   "n": 123,
+   "lines": 1
+  },
+  "camps": {
+   "n": 2390
+  },
+  "nature": {
+   "n": 18330
+  },
+  "help": {
+   "n": 24571
+  },
+  "sleep": {
+   "n": 1685
+  },
+  "sights": {
+   "n": 14416
+  },
+  "plain": {
+   "n": 398
+  },
+  "eat": {
+   "n": 8001
+  },
+  "visit": {
+   "n": 1269
+  },
+  "handy": {
+   "n": 7204
+  }
+ }
+}

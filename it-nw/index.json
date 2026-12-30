@@ -1,0 +1,42 @@
+{
+ "country": "IT-NW",
+ "at": "2026-12-30",
+ "source": "OpenStreetMap contributors, ODbL 1.0, through Geofabrik",
+ "parts": {
+  "walks": {
+   "n": 10604,
+   "lines": 71
+  },
+  "rides": {
+   "n": 720,
+   "lines": 5
+  },
+  "camps": {
+   "n": 2149
+  },
+  "nature": {
+   "n": 14987
+  },
+  "help": {
+   "n": 50749
+  },
+  "sleep": {
+   "n": 7766
+  },
+  "sights": {
+   "n": 4083
+  },
+  "plain": {
+   "n": 81
+  },
+  "eat": {
+   "n": 39733
+  },
+  "visit": {
+   "n": 1948
+  },
+  "handy": {
+   "n": 14272
+  }
+ }
+}

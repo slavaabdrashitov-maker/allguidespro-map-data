@@ -1,0 +1,42 @@
+{
+ "country": "JP-KYUSHU",
+ "at": "2026-12-30",
+ "source": "OpenStreetMap contributors, ODbL 1.0, through Geofabrik",
+ "parts": {
+  "walks": {
+   "n": 219,
+   "lines": 2
+  },
+  "rides": {
+   "n": 0,
+   "lines": 0
+  },
+  "camps": {
+   "n": 190
+  },
+  "nature": {
+   "n": 3033
+  },
+  "help": {
+   "n": 12184
+  },
+  "sleep": {
+   "n": 2013
+  },
+  "sights": {
+   "n": 1108
+  },
+  "plain": {
+   "n": 59
+  },
+  "eat": {
+   "n": 11603
+  },
+  "visit": {
+   "n": 768
+  },
+  "handy": {
+   "n": 3415
+  }
+ }
+}
