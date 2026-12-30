@@ -12,7 +12,8 @@ It decides nothing about what a thing IS: that stays in one place, countryLoad.j
 import json, os, re, sys, datetime
 import osmium
 
-KEEP = ("name", "name:en", "route", "tourism", "natural", "climbing", "sport", "leisure", "amenity", "emergency", "shop", "sac_scale", "ele", "wikimedia_commons", "wikidata",
+OTHER = ("alt_name", "old_name", "official_name", "short_name", "loc_name")      # the names people say (`alsoOf` in countryLoad.js)
+KEEP = ("name", "name:en", *OTHER, "route", "tourism", "natural", "climbing", "sport", "leisure", "amenity", "emergency", "shop", "sac_scale", "ele", "wikimedia_commons", "wikidata",
         "phone", "contact:phone", "opening_hours", "website", "contact:website", "access", "brand", "operator", "information", "defibrillator:location", "description",
         # what a place to sleep has (factsOfTags in src/lib/sleepFacts.js)
         "drinking_water", "toilets", "shower", "showers", "power_supply", "electricity", "fee", "tents", "caravans", "dog", "dogs", "self_contained", "sanitary_dump_station",
@@ -26,8 +27,15 @@ SPORTS = ("climbing", "bouldering")
 HELP_A = {"hospital", "clinic", "police", "fire_station", "ranger_station", "sanitary_dump_station", "toilets", "shower", "drinking_water", "water_point", "charging_station", "fuel"}
 HELP_E = {"ambulance_station", "mountain_rescue", "water_rescue", "lifeguard", "lifeguard_base", "lifeboat_station", "ses_station", "phone", "defibrillator"}
 EAT = {"restaurant", "pub", "cafe", "food_court"}
-EAT_KEEP = ("name", "name:en", "amenity", "shop", "brand", "cuisine", "opening_hours", "phone", "contact:phone", "website", "contact:website")
+ADDR = ("addr:housenumber", "addr:street", "addr:city", "addr:suburb")
+EAT_KEEP = (*ADDR, "name", "name:en", "craft", "amenity", "shop", "brand", "cuisine", "opening_hours", "phone", "contact:phone", "website", "contact:website")
 LINES_A_FILE = 150
+# (31 Dec 2026) every other business with a name (shopKind in countryLoad.js): the shop, the bar, the bank, the cinema, the rental, the office
+SHOP_A = {"bar", "nightclub", "biergarten", "ice_cream", "bank", "bureau_de_change", "cinema", "theatre", "casino", "arts_centre", "post_office", "doctors", "dentist", "veterinary", "car_rental", "bicycle_rental",
+          "boat_rental", "motorcycle_rental", "car_wash", "vehicle_inspection", "marketplace", "library", "coworking_space", "spa", "events_venue", "driving_school", "studio"}
+SHOP_L = {"fitness_centre", "bowling_alley", "escape_game", "amusement_arcade", "water_park", "miniature_golf", "sauna", "dance", "sports_centre", "trampoline_park", "golf_course", "marina", "horse_riding", "ice_rink"}
+NO_OFFICE = {"government", "ngo", "association", "political_party", "religion", "educational_institution", "diplomatic", "yes", "no"}
+SHOP_KEEP = (*ADDR, "name", "name:en", "shop", "amenity", "leisure", "tourism", "craft", "office", "healthcare", "sport", "opening_hours", "phone", "contact:phone", "website", "contact:website")
 NATURE = {"waterfall", "hot_spring", "geyser", "volcano", "arch", "rock", "stone", "gorge", "canyon", "glacier", "sinkhole"}
 STARS = re.compile(r"dark[ -]?sky|star ?gaz", re.I)
 # (30 Dec 2026) many parks of Europe and Japan are drawn as "protected areas" of another class or none: their own words say what they are
@@ -93,7 +101,14 @@ def is_sight(t):
             or (t.get("boundary") == "protected_area" and (t.get("protect_class") == "2" or bool(PARK.search(t.get("name", "") + " " + t.get("protection_title", "")))))
             or (t.get("leisure") == "nature_reserve" and known)
             or t.get("man_made") == "observatory" or t.get("amenity") == "planetarium" or bool(STARS.search(t.get("name", "")) and ("tourism" in t or "boundary" in t or "leisure" in t))
-            or (t.get("tourism") == "attraction" and "attraction" not in t))
+            or (t.get("tourism") == "attraction" and ("attraction" not in t or "wikidata" in t))
+            # (30 Dec 2026) Doubtful Sound, Tāne Mahuta, the Church of the Good Shepherd: what the world has written about
+            or ("wikidata" in t and (n in ("bay", "strait", "tree") or (t.get("amenity") == "place_of_worship" and "tourism" in t))))
+
+
+def is_shop(t):
+    return (t.get("shop", "no") not in ("no", "vacant") or t.get("amenity") in SHOP_A or t.get("leisure") in SHOP_L or t.get("tourism") == "theme_park"
+            or t.get("office", "no") not in NO_OFFICE or t.get("craft", "no") != "no" or t.get("healthcare", "no") != "no")
 
 
 def parts_of(t, kind):
@@ -118,7 +133,7 @@ def parts_of(t, kind):
     # a camp nobody has named: often a plain free place by a river. A single pitch inside a camp is another tag and does not come
     if not named and t.get("tourism") in ("camp_site", "caravan_site") and t.get("access") not in ("private", "no"):
         out.append("plain")
-    if named and (t.get("amenity") in EAT or t.get("shop") == "bakery" or (t.get("amenity") == "fast_food" and "brand" not in t)):
+    if named and (t.get("amenity") in EAT or t.get("shop") == "bakery" or t.get("amenity") == "fast_food" or t.get("craft") in ("brewery", "distillery")):
         out.append("eat")
     # (0299) visitKind and handyKind in countryLoad.js: to visit, and handy on the way
     if named and (t.get("tourism") in ("museum", "zoo", "aquarium") or (t.get("tourism") == "gallery" and "wikidata" in t) or t.get("craft") == "winery" or t.get("shop") == "winery"
@@ -127,6 +142,8 @@ def parts_of(t, kind):
     if t.get("amenity") == "pharmacy" or (t.get("tourism") == "picnic_site" and t.get("access") not in ("private", "no")) \
             or (t.get("tourism") == "information" and t.get("information") == "board" and (named or "board_type" in t)):
         out.append("handy")
+    if named and not out and is_shop(t):        # what another part has taken is not here again
+        out.append("shops")
     return out
 
 
@@ -173,7 +190,7 @@ class Things(osmium.SimpleHandler):
 
     def add(self, parts, el, tags=None):
         for p in parts:
-            self.out.setdefault(p, []).append({**el, "tags": {k: tags[k] for k in EAT_KEEP if k in tags}} if p == "eat" and tags else el)
+            self.out.setdefault(p, []).append({**el, "tags": {k: tags[k] for k in (EAT_KEEP if p == "eat" else SHOP_KEEP) if k in tags}} if p in ("eat", "shops") and tags else el)
 
     def node(self, n):
         if len(n.tags) == 0:
@@ -257,7 +274,7 @@ def main(code, src, dst):
             json.dump({"elements": elements}, f, ensure_ascii=False, separators=(",", ":"))
 
     index = {"country": code.upper(), "at": datetime.date.today().isoformat(), "source": "OpenStreetMap contributors, ODbL 1.0, through Geofabrik", "parts": {}}
-    for part in ("walks", "rides", "camps", "nature", "help", "sleep", "sights", "plain", "eat", "visit", "handy"):
+    for part in ("walks", "rides", "camps", "nature", "help", "sleep", "sights", "plain", "eat", "visit", "handy", "shops"):
         els = sorted(th.out.get(part, []), key=lambda e: (e["type"], e["id"]))
         write(f"{part}.json", els)
         index["parts"][part] = {"n": len(els)}
