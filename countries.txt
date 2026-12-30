@@ -22,6 +22,7 @@ at europe/austria
 no europe/norway
 is europe/iceland
 es europe/spain
+es-cn africa/canary-islands
 fr-ra europe/france/rhone-alpes
 fr-pac europe/france/provence-alpes-cote-d-azur
 fr-mp europe/france/midi-pyrenees

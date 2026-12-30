@@ -17,17 +17,21 @@ KEEP = ("name", "name:en", "route", "tourism", "natural", "climbing", "sport", "
         # what a place to sleep has (factsOfTags in src/lib/sleepFacts.js)
         "drinking_water", "toilets", "shower", "showers", "power_supply", "electricity", "fee", "tents", "caravans", "dog", "dogs", "self_contained", "sanitary_dump_station",
         # what a sight is (sightKind in src/lib/countryLoad.js)
-        "waterway", "water", "geological", "boundary", "protect_class", "man_made", "height", "garden:type", "attraction", "temperature", "backcountry",
+        "waterway", "water", "geological", "boundary", "protect_class", "protection_title", "man_made", "height", "garden:type", "attraction", "temperature", "backcountry",
         # what one visits (visitKind in src/lib/countryLoad.js)
-        "craft", "highway")
+        "craft", "highway",
+        # an information board (handyKind)
+        "board_type")
 SPORTS = ("climbing", "bouldering")
 HELP_A = {"hospital", "clinic", "police", "fire_station", "ranger_station", "sanitary_dump_station", "toilets", "shower", "drinking_water", "water_point", "charging_station", "fuel"}
 HELP_E = {"ambulance_station", "mountain_rescue", "water_rescue", "lifeguard", "lifeguard_base", "lifeboat_station", "ses_station", "phone", "defibrillator"}
 EAT = {"restaurant", "pub", "cafe", "food_court"}
-EAT_KEEP = ("name", "name:en", "amenity", "shop", "cuisine", "opening_hours", "phone", "contact:phone", "website", "contact:website")
+EAT_KEEP = ("name", "name:en", "amenity", "shop", "brand", "cuisine", "opening_hours", "phone", "contact:phone", "website", "contact:website")
 LINES_A_FILE = 150
 NATURE = {"waterfall", "hot_spring", "geyser", "volcano", "arch", "rock", "stone", "gorge", "canyon", "glacier", "sinkhole"}
 STARS = re.compile(r"dark[ -]?sky|star ?gaz", re.I)
+# (30 Dec 2026) many parks of Europe and Japan are drawn as "protected areas" of another class or none: their own words say what they are
+PARK = re.compile(r"national ?park|nationaal park|nasjonalpark|nationalpark|parc nati|parc nacional|parc naturel r|parque na[ct]|parque nacional|parco na[zt]|parco regionale|naturpark|国立公園|国定公園|þjóðgarð", re.I)
 PATH_KM = 0.5            # a named path shorter than this is a shortcut in a park
 
 
@@ -85,7 +89,8 @@ def is_sight(t):
             or (n == "water" and t.get("water", "lake") in ("lake", "lagoon") and known)
             or t.get("leisure") in ("swimming_area", "bathing_place")
             or (t.get("leisure") in ("garden", "park") and (known or g) and (g in ("botanical", "arboretum") or t["leisure"] == "garden"))
-            or t.get("boundary") == "national_park" or (t.get("boundary") == "protected_area" and t.get("protect_class") == "2")
+            or t.get("boundary") == "national_park"
+            or (t.get("boundary") == "protected_area" and (t.get("protect_class") == "2" or bool(PARK.search(t.get("name", "") + " " + t.get("protection_title", "")))))
             or (t.get("leisure") == "nature_reserve" and known)
             or t.get("man_made") == "observatory" or t.get("amenity") == "planetarium" or bool(STARS.search(t.get("name", "")) and ("tourism" in t or "boundary" in t or "leisure" in t))
             or (t.get("tourism") == "attraction" and "attraction" not in t))
@@ -113,13 +118,14 @@ def parts_of(t, kind):
     # a camp nobody has named: often a plain free place by a river. A single pitch inside a camp is another tag and does not come
     if not named and t.get("tourism") in ("camp_site", "caravan_site") and t.get("access") not in ("private", "no"):
         out.append("plain")
-    if named and (t.get("amenity") in EAT or t.get("shop") == "bakery"):
+    if named and (t.get("amenity") in EAT or t.get("shop") == "bakery" or (t.get("amenity") == "fast_food" and "brand" not in t)):
         out.append("eat")
     # (0299) visitKind and handyKind in countryLoad.js: to visit, and handy on the way
     if named and (t.get("tourism") in ("museum", "zoo", "aquarium") or (t.get("tourism") == "gallery" and "wikidata" in t) or t.get("craft") == "winery" or t.get("shop") == "winery"
                   or t.get("leisure") in ("bird_hide", "wildlife_hide") or t.get("highway") == "trailhead"):
         out.append("visit")
-    if t.get("amenity") == "pharmacy" or (t.get("tourism") == "picnic_site" and t.get("access") not in ("private", "no")):
+    if t.get("amenity") == "pharmacy" or (t.get("tourism") == "picnic_site" and t.get("access") not in ("private", "no")) \
+            or (t.get("tourism") == "information" and t.get("information") == "board" and (named or "board_type" in t)):
         out.append("handy")
     return out
 
@@ -146,6 +152,17 @@ class Relations(osmium.SimpleHandler):
         p = parts_of(t, "relation")
         if p:
             self.all[r.id] = (p, kept(t), ms)
+
+
+class Areas(osmium.SimpleHandler):
+    """A park of many pieces is drawn as areas in an area: the ways of those pieces, or the park has no place on the map."""
+    def __init__(self, want):
+        super().__init__()
+        self.want, self.out = want, {}
+
+    def relation(self, r):
+        if r.id in self.want:
+            self.out[r.id] = [(m.type, m.ref, m.role) for m in r.members]
 
 
 class Things(osmium.SimpleHandler):
@@ -199,6 +216,11 @@ def main(code, src, dst):
                 need.add(ref)
             elif ty == "r" and ref in rel.routes:       # a route made of routes: one step down, as the app reads it
                 below[ref] = rel.routes[ref]
+    inner = {ref for (p, _, ms) in rel.all.values() if "sights" in p for ty, ref, _ in ms if ty == "r" and ref not in rel.routes}
+    if inner:
+        areas = Areas(inner)
+        areas.apply_file(src)
+        below.update(areas.out)
     for ms in below.values():
         need.update(ref for ty, ref, _ in ms if ty == "w")
     th = Things(need)
